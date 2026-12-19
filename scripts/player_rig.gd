@@ -39,14 +39,6 @@ func _ready() -> void:
 	if not available_models.is_empty():
 		select_player_model(0)
 
-func _collect_collision_shapes(node: Node) -> void:
-	for child in node.get_children():
-		if child is CollisionShape3D:
-			var shape := child as CollisionShape3D
-			_collision_shapes.append(shape)
-			_original_collision_states[shape.get_instance_id()] = shape.disabled
-		_collect_collision_shapes(child)
-
 func _scan_player_models() -> void:
 	available_models.clear()
 	var dir := DirAccess.open(model_folder)
@@ -91,13 +83,13 @@ func _physics_process(delta: float) -> void:
 	var stick := Vector2.ZERO
 	if left_controller != null and left_controller.get_is_active():
 		stick = left_controller.get_vector2("primary")
-	if stick.length() < deadzone:
+	if stick.length() < deadzone and InputMap.has_action("move_left") and InputMap.has_action("move_right") and InputMap.has_action("move_forward") and InputMap.has_action("move_back"):
 		stick = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 
 	var vertical_input := 0.0
 	if right_controller != null and right_controller.get_is_active():
 		vertical_input = -right_controller.get_vector2("primary").y
-	if absf(vertical_input) < deadzone:
+	if absf(vertical_input) < deadzone and InputMap.has_action("move_down") and InputMap.has_action("move_up"):
 		vertical_input = Input.get_axis("move_down", "move_up")
 
 	var basis_source := head_camera.global_basis if head_camera != null else global_basis
