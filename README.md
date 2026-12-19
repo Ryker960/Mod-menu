@@ -1,38 +1,35 @@
 # Gilla Owner Panel — Godot 4
 
-This repository contains a Godot 4 XR starter project with the Gilla player model, a tracked XR rig, a wrist-mounted owner panel, avatar cycling, basic Fly / No Clip modes, and a trusted .pck resource-pack importer.
+A Godot 4 XR starter project containing the Gilla avatar, a tracked XR player rig, a left-wrist owner panel, Fly / No Clip controls, avatar cycling, and a resource-pack mod manager.
 
 ## Included
 
-- gilla_player_model.glb is loaded as the first avatar.
-- Add more .glb files to the project root to make them appear in Previous / Next Model.
-- Left and right XR controller nodes and an XR camera are included in the scene.
-- Wrist panel is parented to the left controller.
-- Menu toggles through the Input Map action named menu.
-- Touch a menu button with the right controller while holding the xr_right_trigger action.
-- Fly and No Clip are connected to the player rig.
-- Trusted .pck files can be copied into the app's user://mods folder and loaded.
+- gilla_player_model.glb loads as the initial avatar.
+- Add more .glb files to the project root for Previous / Next Model.
+- Left and right XRController3D nodes and an XRCamera3D are in the scene.
+- The menu is attached to the left controller and uses right-controller touch plus trigger.
+- Fly and No Clip are connected to the supplied player rig.
+- Trusted .pck files can be imported, listed, enabled, disabled, and uninstalled.
+- Disabled and uninstalled packs are removed from the active pack folders, but Godot cannot unload an already-loaded resource pack during the current session. Restart to fully apply those changes.
 
-## Godot setup
+## Input Map setup
 
-1. Open this repository as a Godot 4 project.
-2. Open Project > Project Settings > Input Map.
-3. Add menu and bind it to the left controller button you want to use to show/hide the panel. You can also bind a keyboard key for desktop testing.
-4. Add xr_right_trigger and bind it to the right controller trigger.
-5. Add move_left, move_right, move_forward, and move_back for desktop testing. Add move_up and move_down if you want keyboard vertical movement.
-6. Configure OpenXR and the Quest controller action map for the target runtime. OpenXR is disabled in the project by default so the project can be inspected without an XR runtime.
-7. Run the project with a working OpenXR runtime and verify controller tracking and button action names.
+In Project > Project Settings > Input Map, add:
+- menu — bind to the controller button used to show/hide the wrist panel.
+- xr_right_trigger — bind to the right controller trigger action.
+- For desktop testing: move_left, move_right, move_forward, move_back, move_up, and move_down.
 
-## Important limitations
+OpenXR is disabled in project.godot so the project can be opened for desktop inspection. Enable and configure OpenXR for the target headset and verify the controller action names in your OpenXR action map.
 
-- This is a starter implementation and has not been run or tested on a Quest headset. Controller action names and file-picker access vary by runtime and must be verified.
-- The default scene uses a simple capsule collision body and a basic stick-movement controller. It is not Gorilla Tag arm-swing locomotion.
-- The owner panel's owner_enabled setting is a local development switch, not secure multiplayer authentication. A real multiplayer owner system must validate permissions on the server.
-- No Clip disables the player rig's collision shapes while enabled. Fly uses vertical input from the right thumbstick and still collides with the world.
-- Godot resource packs are not a safe sandbox. Only import .pck files you trust. A loaded pack cannot be unloaded during the current session; restart the game to apply or remove pack files.
-- ZIP files and arbitrary mod scripts are not supported.
-- Android / Quest file picker permissions and access to external files may be restricted by the runtime.
+## Owner access
 
-## Quest installation
+In single-player, owner_enabled controls whether the local panel is available. In multiplayer, the panel checks Godot node multiplayer authority. The server must assign node authority to the intended owner peer; do not let clients choose their own authority. This UI check is not a complete server-side permission system: every privileged multiplayer action must also be validated on the server.
 
-This repository does not bypass Meta parental controls, Developer Mode restrictions, or APK installation requirements. A Godot OpenXR game normally needs a Quest-compatible native build and an installation method permitted for the account and device.
+## Limitations
+
+- This project has not been run or tested on a Quest headset. File picker access and controller action bindings vary by runtime.
+- The included movement is basic thumbstick movement, not Gorilla Tag arm-swing locomotion.
+- PCK files are not sandboxed. Only load resource packs from sources you trust.
+- ZIP mods and arbitrary script execution from downloaded mod files are not supported.
+- A loaded PCK cannot be unloaded in the current session. Disable/uninstall changes fully take effect after restarting the game.
+- A Godot OpenXR game normally needs a Quest-compatible native build and a permitted installation method. This repository does not bypass Meta parental controls, Developer Mode restrictions, or APK installation requirements.
