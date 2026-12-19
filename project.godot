@@ -1,0 +1,17 @@
+; Gilla Owner Panel - Godot 4 project
+config_version=5
+
+[application]
+config/name="Gilla Owner Panel"
+run/main_scene="res://scenes/main.tscn"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[xr]
+openxr/enabled=false
