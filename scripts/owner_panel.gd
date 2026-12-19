@@ -20,7 +20,7 @@ func _ready() -> void:
 	if left_hand == null:
 		left_hand = get_parent() as Node3D
 	if right_hand == null and get_parent() != null:
-		right_hand = get_parent().get_node_or_null("../RightHand") as Node3D
+		right_hand = get_parent().get_parent().get_node_or_null("RightHand") as Node3D
 	if player_body == null:
 		player_body = get_node_or_null("../../..") as CharacterBody3D
 	_build_menu()
