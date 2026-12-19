@@ -1,0 +1,21 @@
+name: Package project ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Create project ZIP
+        run: zip -r Mod-menu.zip . -x '.git/*' '.github/*'
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mod-menu
+          path: Mod-menu.zip
+          if-no-files-found: error
