@@ -31,7 +31,10 @@ func _ready() -> void:
 		right_controller = xr_origin.get_node_or_null("RightHand") as XRController3D
 	if model_container == null:
 		model_container = get_node_or_null("PlayerModelSlot") as Node3D
-	_collect_collision_shapes(self)
+	var body_shape := get_node_or_null("BodyCollision") as CollisionShape3D
+	if body_shape != null:
+		_collision_shapes.append(body_shape)
+		_original_collision_states[body_shape.get_instance_id()] = body_shape.disabled
 	_scan_player_models()
 	if not available_models.is_empty():
 		select_player_model(0)
