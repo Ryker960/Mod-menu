@@ -17,6 +17,12 @@ var _buttons: Array[Dictionary] = []
 var _right_was_pressed := false
 
 func _ready() -> void:
+	if left_hand == null:
+		left_hand = get_parent() as Node3D
+	if right_hand == null and get_parent() != null:
+		right_hand = get_parent().get_node_or_null("../RightHand") as Node3D
+	if player_body == null:
+		player_body = get_node_or_null("../../..") as CharacterBody3D
 	_build_menu()
 	_set_menu_visible(menu_open)
 
@@ -24,7 +30,7 @@ func _process(_delta: float) -> void:
 	if not owner_enabled:
 		_set_menu_visible(false)
 		return
-	if left_hand != null:
+	if left_hand != null and left_hand != get_parent():
 		global_transform = left_hand.global_transform
 		global_position += -global_basis.z * 0.12 + global_basis.y * 0.04
 	if InputMap.has_action(menu_button_action) and Input.is_action_just_pressed(menu_button_action):
