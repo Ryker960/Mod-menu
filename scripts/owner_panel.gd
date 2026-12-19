@@ -46,7 +46,7 @@ func _build_menu() -> void:
 
 	var panel_mesh_instance := MeshInstance3D.new()
 	var panel_mesh := BoxMesh.new()
-	panel_mesh.size = Vector3(0.28, 0.22, 0.012)
+	panel_mesh.size = Vector3(0.28, 0.34, 0.012)
 	panel_mesh_instance.mesh = panel_mesh
 	var panel_material := StandardMaterial3D.new()
 	panel_material.albedo_color = Color(0.035, 0.055, 0.09, 0.96)
