@@ -4,7 +4,7 @@ A Godot 4 starter project containing the uploaded Gilla player model, a basic XR
 
 ## Included in this version
 
-- Loads `gilla_player_model.glb` in the main scene.
+- Loads `gilla_player_model.glb` from the project root as the initial avatar. The wrist menu has PREVIOUS PLAYER and NEXT PLAYER buttons; add more `.glb` avatar files to the project root (or change `model_folder` in `player_rig.gd`) and they will be included in the cycle.
 - Adds an `XROrigin3D`, tracked head camera, and left/right `XRController3D` nodes.
 - Adds a basic `CharacterBody3D` movement script. It reads the left controller's `primary` vector2 action when available.
 - Adds No Clip and Fly movement modes, plus the wrist-panel prototype.
@@ -14,7 +14,7 @@ A Godot 4 starter project containing the uploaded Gilla player model, a basic XR
 
 This is **not yet a tested Quest build**. Open the project in Godot 4.x:
 
-1. Open `scenes/main.tscn` and check that the imported player model's scale and facing direction look right. The GLB's exact proportions have not been verified in the editor.
+1. Open `scenes/main.tscn` and check that the imported player model's scale and facing direction look right. The GLB's exact proportions have not been verified in the editor. The model selector currently scans only the configured folder's top level, not subfolders.
 2. Enable the OpenXR plugin/runtime for your Quest target and configure the controller action map. The project keeps OpenXR disabled by default so it can still be opened for desktop inspection.
 3. Add an Input Map action called `menu` and bind it to the controller button you want to open/close the panel.
 4. Add `xr_right_trigger` and bind it to the right controller trigger. The right controller must touch a menu button to activate it.
