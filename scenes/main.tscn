@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_rig.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/owner_panel.gd" id="2_panel"]
@@ -6,6 +6,12 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
 radius = 0.28
 height = 1.7
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(40, 0.2, 40)
 
 [node name="PlayerBody" type="CharacterBody3D"]
 script = ExtResource("1_player")
@@ -31,3 +37,16 @@ script = ExtResource("2_panel")
 
 [node name="RightHand" type="XRController3D" parent="XROrigin3D"]
 tracker = &"right_hand"
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0)
+
+[node name="FloorCollision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="FloorVisual" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("FloorMesh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.8, -0.6, 0)
+shadow_enabled = false
