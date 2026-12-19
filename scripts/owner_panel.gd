@@ -58,7 +58,9 @@ func _build_menu() -> void:
 	_add_button("NO CLIP", Vector3(0, 0.065, -0.012), "noclip")
 	_add_button("FLY", Vector3(0, 0.015, -0.012), "fly")
 	_add_button("IMPORT .PCK MOD", Vector3(0, -0.035, -0.012), "import")
-	_add_button("INSTALLED MODS", Vector3(0, -0.085, -0.012), "mods")
+	_add_button("PREVIOUS PLAYER", Vector3(0, -0.085, -0.012), "previous_model")
+	_add_button("NEXT PLAYER", Vector3(0, -0.135, -0.012), "next_model")
+	_add_button("INSTALLED MODS", Vector3(0, -0.185, -0.012), "mods")
 
 	_status = Label3D.new()
 	_status.text = "GILLA OWNER PANEL"
@@ -107,9 +109,19 @@ func _run_action(action: String) -> void:
 			_apply_movement_modes()
 		"import":
 			_open_mod_picker()
+		"previous_model":
+			if player_body != null and player_body.has_method("cycle_player_model"):
+				_status.text = player_body.cycle_player_model(-1)
+			else:
+				_status.text = "PLAYER MODEL SYSTEM NOT FOUND"
+		"next_model":
+			if player_body != null and player_body.has_method("cycle_player_model"):
+				_status.text = player_body.cycle_player_model(1)
+			else:
+				_status.text = "PLAYER MODEL SYSTEM NOT FOUND"
 		"mods":
 			_status.text = "MODS: " + ", ".join(ModLoader.get_installed_mod_names())
-	if action != "mods":
+	if action != "mods" and action != "previous_model" and action != "next_model":
 		_refresh_status()
 
 func _apply_movement_modes() -> void:
@@ -140,7 +152,7 @@ func _install_mod(path: String) -> void:
 func _refresh_status() -> void:
 	if _status == null:
 		return
-	_status.text = "GILLA OWNER PANEL\nNO CLIP: %s   FLY: %s" % [
+	_status.text = "GILLA OWNER PANEL\nNO CLIP: %s   FLY: %s\nUSE PREVIOUS/NEXT PLAYER TO SWITCH AVATAR" % [
 		"ON" if no_clip_enabled else "OFF",
 		"ON" if fly_enabled else "OFF"
 	]
