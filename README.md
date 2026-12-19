@@ -1,37 +1,38 @@
-# Gilla Owner Panel (Godot 4)
+# Gilla Owner Panel — Godot 4
 
-A Godot 4 starter project containing the uploaded Gilla player model, a basic XR player rig, and a left-hand owner-panel prototype.
+This repository contains a Godot 4 XR starter project with the Gilla player model, a tracked XR rig, a wrist-mounted owner panel, avatar cycling, basic Fly / No Clip modes, and a trusted .pck resource-pack importer.
 
-## Included in this version
+## Included
 
-- Loads `gilla_player_model.glb` from the project root as the initial avatar. The wrist menu has PREVIOUS PLAYER and NEXT PLAYER buttons; add more `.glb` avatar files to the project root (or change `model_folder` in `player_rig.gd`) and they will be included in the cycle.
-- Adds an `XROrigin3D`, tracked head camera, and left/right `XRController3D` nodes.
-- Adds a basic `CharacterBody3D` movement script. It reads the left controller's `primary` vector2 action when available.
-- Adds No Clip and Fly movement modes, plus the wrist-panel prototype.
-- Keeps a keyboard movement fallback in the player script, if you add the matching Input Map actions.
+- gilla_player_model.glb is loaded as the first avatar.
+- Add more .glb files to the project root to make them appear in Previous / Next Model.
+- Left and right XR controller nodes and an XR camera are included in the scene.
+- Wrist panel is parented to the left controller.
+- Menu toggles through the Input Map action named menu.
+- Touch a menu button with the right controller while holding the xr_right_trigger action.
+- Fly and No Clip are connected to the player rig.
+- Trusted .pck files can be copied into the app's user://mods folder and loaded.
 
-## Important setup
+## Godot setup
 
-This is **not yet a tested Quest build**. Open the project in Godot 4.x:
+1. Open this repository as a Godot 4 project.
+2. Open Project > Project Settings > Input Map.
+3. Add menu and bind it to the left controller button you want to use to show/hide the panel. You can also bind a keyboard key for desktop testing.
+4. Add xr_right_trigger and bind it to the right controller trigger.
+5. Add move_left, move_right, move_forward, and move_back for desktop testing. Add move_up and move_down if you want keyboard vertical movement.
+6. Configure OpenXR and the Quest controller action map for the target runtime. OpenXR is disabled in the project by default so the project can be inspected without an XR runtime.
+7. Run the project with a working OpenXR runtime and verify controller tracking and button action names.
 
-1. Open `scenes/main.tscn` and check that the imported player model's scale and facing direction look right. The GLB's exact proportions have not been verified in the editor. The model selector currently scans only the configured folder's top level, not subfolders.
-2. Enable the OpenXR plugin/runtime for your Quest target and configure the controller action map. The project keeps OpenXR disabled by default so it can still be opened for desktop inspection.
-3. Add an Input Map action called `menu` and bind it to the controller button you want to open/close the panel.
-4. Add `xr_right_trigger` and bind it to the right controller trigger. The right controller must touch a menu button to activate it.
-5. Configure the OpenXR `primary` Vector2 action for the left thumbstick (and the right thumbstick if you want vertical fly input).
+## Important limitations
 
-The scene script auto-finds the hand controllers and player body; you should not need to drag those references into the Inspector for this supplied scene.
+- This is a starter implementation and has not been run or tested on a Quest headset. Controller action names and file-picker access vary by runtime and must be verified.
+- The default scene uses a simple capsule collision body and a basic stick-movement controller. It is not Gorilla Tag arm-swing locomotion.
+- The owner panel's owner_enabled setting is a local development switch, not secure multiplayer authentication. A real multiplayer owner system must validate permissions on the server.
+- No Clip disables the player rig's collision shapes while enabled. Fly uses vertical input from the right thumbstick and still collides with the world.
+- Godot resource packs are not a safe sandbox. Only import .pck files you trust. A loaded pack cannot be unloaded during the current session; restart the game to apply or remove pack files.
+- ZIP files and arbitrary mod scripts are not supported.
+- Android / Quest file picker permissions and access to external files may be restricted by the runtime.
 
-## No Clip and Fly
+## Quest installation
 
-The player movement script reads `gilla_fly_enabled` and `gilla_noclip_enabled` metadata from the player body. These are basic prototype movement modes, not polished Gorilla Tag arm-swing locomotion. You will still need to tune movement and test collision behavior in the actual level.
-
-## Owner access and mods
-
-The `owner_enabled` setting is only a local prototype switch. It is **not secure owner authentication** and should not be treated as protection in a multiplayer game.
-
-The importer accepts trusted Godot `.pck` resource packs. It does not support arbitrary ZIP mods or sandbox untrusted scripts. Android/Quest file-picker access may also vary by runtime.
-
-## Quest limitation
-
-This repository does not bypass Meta parental controls, Developer Mode restrictions, or APK installation requirements. A Godot OpenXR game normally needs a Quest-compatible native build and a permitted installation route.
+This repository does not bypass Meta parental controls, Developer Mode restrictions, or APK installation requirements. A Godot OpenXR game normally needs a Quest-compatible native build and an installation method permitted for the account and device.
