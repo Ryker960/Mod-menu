@@ -1,23 +1,26 @@
-extends Node
-## Runtime .pck loader. Only install resource packs from sources you trust.
+extends RefCounted
+## Installs trusted Godot resource packs. Packs cannot be unloaded at runtime.
 
 const MOD_DIRECTORY := "user://mods"
 
 static func install_pck(path: String) -> String:
+	if path.is_empty() or not path.to_lower().ends_with(".pck"):
+		return "SELECT A .PCK FILE"
 	if not FileAccess.file_exists(path):
 		return "MOD FILE NOT FOUND"
-	var dir := DirAccess.open("user://")
-	if dir == null:
-		return "CANNOT ACCESS USER STORAGE"
-	dir.make_dir_recursive("mods")
+	var dir_error := DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(MOD_DIRECTORY))
+	if dir_error != OK:
+		return "CANNOT CREATE MOD FOLDER: " + error_string(dir_error)
 	var destination := MOD_DIRECTORY.path_join(path.get_file())
-	var copy_error := DirAccess.copy_absolute(path, destination)
+	if FileAccess.file_exists(destination):
+		return "MOD ALREADY EXISTS: " + path.get_file()
+	var copy_error := DirAccess.copy_absolute(path, ProjectSettings.globalize_path(destination))
 	if copy_error != OK:
 		return "COPY FAILED: " + error_string(copy_error)
-	var loaded := ProjectSettings.load_resource_pack(destination, true)
-	if not loaded:
+	if not ProjectSettings.load_resource_pack(destination, true):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(destination))
 		return "PACK FAILED TO LOAD"
-	return "INSTALLED: " + path.get_file()
+	return "INSTALLED: " + path.get_file() + " (RESTART TO APPLY)"
 
 static func get_installed_mod_names() -> PackedStringArray:
 	var names := PackedStringArray()
@@ -31,4 +34,5 @@ static func get_installed_mod_names() -> PackedStringArray:
 			names.append(file_name)
 		file_name = dir.get_next()
 	dir.list_dir_end()
+	names.sort()
 	return names
