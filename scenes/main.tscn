@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_rig.gd" id="1_player"]
-[ext_resource type="PackedScene" path="res://gilla_player_model.glb" id="2_model"]
-[ext_resource type="Script" path="res://scripts/owner_panel.gd" id="3_panel"]
+[ext_resource type="Script" path="res://scripts/owner_panel.gd" id="2_panel"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
 radius = 0.28
@@ -15,7 +14,7 @@ script = ExtResource("1_player")
 position = Vector3(0, 0.85, 0)
 shape = SubResource("CapsuleShape_player")
 
-[node name="PlayerModel" parent="." instance=ExtResource("2_model")]
+[node name="PlayerModelSlot" type="Node3D" parent="."]
 
 [node name="XROrigin3D" type="XROrigin3D" parent="."]
 
@@ -28,7 +27,7 @@ tracker = &"left_hand"
 
 [node name="OwnerPanel" type="Node3D" parent="XROrigin3D/LeftHand"]
 position = Vector3(0, 0, -0.12)
-script = ExtResource("3_panel")
+script = ExtResource("2_panel")
 
 [node name="RightHand" type="XRController3D" parent="XROrigin3D"]
 tracker = &"right_hand"
