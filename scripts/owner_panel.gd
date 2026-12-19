@@ -91,7 +91,8 @@ func _check_right_hand_press() -> void:
 	if pressed and not _right_was_pressed:
 		for item in _buttons:
 			var area: Area3D = item["area"]
-			if right_hand.global_position.distance_to(area.global_position) <= touch_distance:
+			var local_hand := area.to_local(right_hand.global_position)
+			if absf(local_hand.x) <= 0.14 and absf(local_hand.y) <= 0.027 and absf(local_hand.z) <= touch_distance:
 				_run_action(String(item["action"]))
 				break
 	_right_was_pressed = pressed
