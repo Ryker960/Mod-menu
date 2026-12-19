@@ -88,7 +88,7 @@ func _add_button(caption: String, at: Vector3, action: String) -> void:
 	_buttons.append({"area": button, "action": action})
 
 func _check_right_hand_press() -> void:
-	var pressed := Input.is_action_pressed("xr_right_trigger") or Input.is_action_pressed("interact")
+	var pressed := (InputMap.has_action("xr_right_trigger") and Input.is_action_pressed("xr_right_trigger")) or (InputMap.has_action("interact") and Input.is_action_pressed("interact"))
 	if pressed and not _right_was_pressed:
 		for item in _buttons:
 			var area: Area3D = item["area"]
@@ -109,7 +109,8 @@ func _run_action(action: String) -> void:
 			_open_mod_picker()
 		"mods":
 			_status.text = "MODS: " + ", ".join(ModLoader.get_installed_mod_names())
-	_refresh_status()
+	if action != "mods":
+		_refresh_status()
 
 func _apply_movement_modes() -> void:
 	if player_body == null:
